@@ -6,7 +6,7 @@ __all__ = [
 
 from os import PathLike
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 import geopandas as gpd
 import numpy as np
@@ -67,8 +67,8 @@ class MicrosimData:
         self._trip_modes = trip_modes
         self._trip_stations = trip_stations
         self._facilitate_passengers = facilitate_passengers
-        self._zones: Optional[gpd.GeoDataFrame] = None
-        self._impedances: Optional[pd.DataFrame] = None
+        self._zones: gpd.GeoDataFrame | None = None
+        self._impedances: pd.DataFrame | None = None
 
         if reweight_trips:
             self._adjust_trip_weights()
@@ -113,12 +113,12 @@ class MicrosimData:
         return self._trip_stations
 
     @property
-    def facilitate_passengers(self) -> Optional[pd.DataFrame]:
+    def facilitate_passengers(self) -> pd.DataFrame | None:
         """Modelled microsim facilitate passengers table"""
         return self._facilitate_passengers
 
     @property
-    def zones(self) -> Optional[gpd.GeoDataFrame]:
+    def zones(self) -> gpd.GeoDataFrame | None:
         """Model zone system table"""
         return self._zones
 
@@ -597,12 +597,11 @@ class MicrosimData:
             impedance_data = read_mdf(impedance_data, tall=True)
         impedance_data = impedance_data.reindex(self.impedances.index)
 
-        if not ignore_missing_ods:
-            if impedance_data.isna().any():
-                raise ValueError(
-                    "NaN values found after reindexing impedance data to zone system. Please check if `impedance_data` "
-                    "is compatible with the dataset zone system."
-                )
+        if (not ignore_missing_ods) and impedance_data.isna().any():
+            raise ValueError(
+                "NaN values found after reindexing impedance data to zone system. Please check if `impedance_data` "
+                "is compatible with the dataset zone system."
+            )
         impedance_data.fillna(0, inplace=True)
 
         impedance_data = impedance_data * scale_unit
