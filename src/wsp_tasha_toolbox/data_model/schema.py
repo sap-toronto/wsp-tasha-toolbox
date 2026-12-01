@@ -1,15 +1,14 @@
 from __future__ import annotations
 
 __all__ = [
+    "FacilitatePassengersSchema",
     "HouseholdsSchema",
     "PersonsSchema",
-    "TripsSchema",
     "TripModesSchema",
     "TripStationsSchema",
-    "FacilitatePassengersSchema",
+    "TripsSchema",
 ]
 
-from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -127,7 +126,7 @@ class PersonsSchema(pa.DataFrameModel):
         coerce=True,
         description="The person's expansion factor to scale the agent to the global population",
     )
-    telecommuting: Optional[Series[bool]] = pa.Field(
+    telecommuting: Series[bool] | None = pa.Field(
         coerce=True,
         description="A flag to indicate if the person decided to telecommute on the day of simulation",
     )
@@ -177,11 +176,11 @@ class TripsSchema(pa.DataFrameModel):
         coerce=True,
         description="The factor to apply to scale this trip to scale the trip for the global population. This will be the same as the person's weight",
     )
-    JointTourRep: Optional[Series[np.int64]] = pa.Field(
+    JointTourRep: Series[np.int64] | None = pa.Field(
         coerce=True,
         description="-1 if this is not a joint tour, otherwise the person id of the person (in the same household) who is making the choices.",
     )
-    JointTourRepTripId: Optional[Series[np.int64]] = pa.Field(
+    JointTourRepTripId: Series[np.int64] | None = pa.Field(
         coerce=True,
         description="-1 if this is not a joint tour, otherwise the trip id is of the representative's associated trip.",
     )
@@ -279,7 +278,7 @@ class TripStationsSchema(pa.DataFrameModel):
         coerce=True,
         description="The number of times that the station was selected",
     )
-    mode: Optional[Series[Category]] = pa.Field(
+    mode: Series[Category] | None = pa.Field(
         isin=Mode,
         coerce=True,
         description="The mode associated with this station choice. This is required for analyzing PAT/PET modes.",

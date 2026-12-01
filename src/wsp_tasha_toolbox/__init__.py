@@ -1,6 +1,6 @@
 __all__ = [
-    "__version__",
     "MicrosimData",
+    "__version__",
 ]
 
 from wsp_balsa.logging import init_root

@@ -1,9 +1,9 @@
 __all__ = [
     "DwellingType",
-    "IncomeClass",
-    "Gender",
-    "Occupation",
     "EmploymentStatus",
+    "Gender",
+    "IncomeClass",
+    "Occupation",
     "StudentStatus",
     "TripPurpose",
 ]
